@@ -765,7 +765,9 @@ table.sum tr.gone a{color:#9ca3af}
  table.sum th,table.sum td{padding:5px 4px}
  table.sum th{white-space:normal}
  table.main th:nth-child(1),table.main td:nth-child(1),
- table.main th:nth-child(4),table.main td:nth-child(4){display:none}}
+ table.main th:nth-child(4),table.main td:nth-child(4){display:none}
+ /* 폰에서 구석에 떠 있으면 표·설명 줄을 가린다 → 페이지 맨 아래 한 칸으로 */
+ .corner{position:static;max-width:none;margin-top:18px;box-shadow:none}}
 @media print{
  body{margin:0;font-size:11pt}
  .bar,#paste,.noprint,.tabs{display:none !important}
