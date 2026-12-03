@@ -623,6 +623,64 @@ def tsv_of(rows):
     return "\n".join(lines)
 
 
+# ── 채용유형 이름표 ─────────────────────────────────────
+# 정규직·무기직·인턴·계약직·대체인력을 색으로 갈라 보여 준다(2026-10-01).
+# 한 공고에서 여러 형태를 같이 뽑으면 이름표가 여러 개 붙는다.
+HIRE_ORDER = [("정규직", "reg"), ("무기직", "muki"), ("채용형 인턴", "intern"),
+              ("체험형 인턴", "exp"), ("인턴", "exp"), ("계약직", "temp"),
+              ("시간제", "part"), ("대체인력", "sub")]
+HIRE_CSS = dict(HIRE_ORDER)
+
+
+def hire_kinds(row):
+    """이 공고의 채용유형 이름표들. ['정규직', '무기직'] 꼴."""
+    나온것 = []
+    for t in re.split(r"[,/;·]", str(row.get("채용유형") or "")):
+        t = t.strip()
+        if not t:
+            continue
+        if "무기" in t or "공무직" in t:        # '무기계약직'을 계약직보다 먼저 본다
+            이름 = "무기직"
+        elif "비정규" in t or "계약" in t or "기간제" in t:
+            이름 = "계약직"
+        elif "정규" in t:
+            이름 = "정규직"
+        elif "채용형" in t:
+            이름 = "채용형 인턴"
+        elif "체험형" in t:
+            이름 = "체험형 인턴"
+        elif "인턴" in t:
+            이름 = "인턴"
+        elif "파트" in t or "시간제" in t or "단시간" in t:
+            이름 = "시간제"
+        else:
+            이름 = t
+        나온것.append(이름)
+    제목 = str(row.get("_제목") or row.get("제목") or "")
+    if "대체" in 제목:
+        나온것.append("대체인력")
+    순서 = [k for k, _ in HIRE_ORDER]
+    나온것 = list(dict.fromkeys(나온것))
+    return sorted(나온것, key=lambda k: 순서.index(k) if k in 순서 else 99)
+
+
+def hire_html(row):
+    return "".join("<span class='hk hk-%s'>%s</span>"
+                   % (HIRE_CSS.get(k, "etc"), html.escape(k))
+                   for k in hire_kinds(row))
+
+
+HIRE_LEGEND = (
+    "<div class='hklegend'><b>채용유형</b> &nbsp;"
+    "<span class='hk hk-reg'>정규직</span>"
+    "<span class='hk hk-muki'>무기직</span>정년까지 일하는 무기계약·공무직 &nbsp;"
+    "<span class='hk hk-intern'>채용형 인턴</span>인턴을 거쳐 정규직으로 전환 &nbsp;"
+    "<span class='hk hk-temp'>계약직</span>기간이 정해진 자리 &nbsp;"
+    "<span class='hk hk-exp'>체험형 인턴</span>전환 없는 인턴"
+    "<br>이름표가 여러 개면 한 공고에서 여러 형태를 같이 뽑는 것입니다. "
+    "어느 직렬이 어떤 형태인지는 원문 공고에서 확인하세요.</div>")
+
+
 def run_stamp():
     """화면에 적을 갱신 시각. 깃허브 서버는 UTC 라서, 워크플로가 넣어 주는
     TZ=Asia/Seoul 이 있어야 한국시간으로 찍힌다."""
@@ -689,6 +747,25 @@ table.sum tr.gone a{color:#9ca3af}
  background:#111827;color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;
  line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .corner b{color:#fca5a5}
+.hk{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11.5px;font-weight:700;
+ margin:1px 4px 1px 0;white-space:nowrap;border:1px solid transparent;text-decoration:none}
+.hk-reg{background:#166534;color:#fff}
+.hk-muki{background:#1d4ed8;color:#fff}
+.hk-intern{background:#ccfbf1;color:#115e59;border-color:#5eead4}
+.hk-exp{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe}
+.hk-temp{background:#f3f4f6;color:#374151;border-color:#9ca3af}
+.hk-part{background:#fff;color:#374151;border-color:#9ca3af}
+.hk-sub{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.hk-etc{background:#fff;color:#374151;border-color:#d1d5db}
+.hklegend{font-size:12.5px;color:#374151;margin:10px 0 0;line-height:1.9}
+.card td{overflow-wrap:anywhere}
+/* 폰에서는 8열이 다 안 들어간다. 순번·계열을 감추고 글자를 줄인다(계열은 아래 카드에 있다). */
+@media(max-width:640px){body{margin:12px}
+ table.sum{font-size:12px}
+ table.sum th,table.sum td{padding:5px 4px}
+ table.sum th{white-space:normal}
+ table.main th:nth-child(1),table.main td:nth-child(1),
+ table.main th:nth-child(4),table.main td:nth-child(4){display:none}}
 @media print{
  body{margin:0;font-size:11pt}
  .bar,#paste,.noprint,.tabs{display:none !important}
@@ -783,6 +860,7 @@ table.sum tr.gone a{color:#9ca3af}
     def cards(group):
         for r in group:
             tags = "".join("<span class='tag'>%s</span>" % esc(t) for t in r["직렬태그"].split(";"))
+            tags = hire_html(r) + tags
             label, _ = dday_of(r)
             dday = "<span class='d'>%s</span>" % esc(label) if label else ""
             parts.append("<div class='card' id='%s' data-dl='%s'><h2>%d. %s — %s</h2>%s %s<table>" % (
@@ -812,18 +890,19 @@ table.sum tr.gone a{color:#9ca3af}
     if ordered:
         parts.append("<h3>한눈에 보기</h3>"
                      "<p class='hint'>줄을 누르면 아래 상세 내용으로 바로 갑니다.</p>"
-                     "<table class='sum'><tr><th>#</th><th>기관</th><th>계열</th>"
+                     + HIRE_LEGEND +
+                     "<table class='sum main'><tr><th>#</th><th>기관</th><th>채용유형</th><th>계열</th>"
                      "<th>대상</th><th>학교장추천</th><th>접수마감</th><th>상태</th></tr>")
         for r in ordered:
             label, urgent = dday_of(r)
             rec = r.get("학교장추천") or ""
             parts.append(
                 "<tr%s data-dl='%s'><td>%d</td>"
-                "<td><a href='#%s'>%s</a></td>"
+                "<td><a href='#%s'>%s</a></td><td>%s</td>"
                 "<td>%s</td><td>%s</td><td%s>%s</td><td>%s</td><td class='st%s'>%s</td></tr>"
                 % (" class='urgent'" if urgent else "",
                    esc(str(r.get("접수마감") or "")),
-                   r["_no"], r["_id"], esc(r["기관명"]),
+                   r["_no"], r["_id"], esc(r["기관명"]), hire_html(r),
                    esc(r["직렬태그"].replace(";", " · ")),
                    esc(r.get("대상") or ""),
                    " class='d'" if rec == "필요" else "",
@@ -848,15 +927,15 @@ table.sum tr.gone a{color:#9ca3af}
                      "지금은 지원할 수 없지만, 해마다 비슷한 시기에 다시 뽑는 곳이 많습니다. "
                      "내년을 준비한다면 어떤 자격증을 언제까지 따야 할지 가늠해 보세요.</p>")
         if closed:
-            parts.append("<table class='sum'><tr><th>기관</th><th>계열</th><th>대상</th>"
+            parts.append("<table class='sum'><tr><th>기관</th><th>채용유형</th><th>계열</th><th>대상</th>"
                          "<th>학교장추천</th><th>마감했던 날</th><th>공고</th></tr>")
             for r in closed:
                 rec = r.get("학교장추천") or ""
                 link = r.get("공고링크") or r.get("관련서류") or ""
                 parts.append(
-                    "<tr><td>%s</td><td>%s</td><td>%s</td><td%s>%s</td><td>%s</td>"
+                    "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td%s>%s</td><td>%s</td>"
                     "<td>%s</td></tr>"
-                    % (esc(r.get("기관명") or ""),
+                    % (esc(r.get("기관명") or ""), hire_html(r),
                        esc((r.get("직렬태그") or "").replace(";", " · ")),
                        esc(r.get("대상") or ""),
                        " class='d'" if rec == "필요" else "",
