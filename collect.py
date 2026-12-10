@@ -834,6 +834,9 @@ table.sum tr.gone a{color:#9ca3af}
                    % (esc(href), esc(label)))
     arc = (SITE_URL + "archive.html") if mode == "open" else "archive.html"
     bar.append("<a class='btnlink' href='%s'>📁 지난 수집 보기</a>" % arc)
+    # 학생용 화면에만: 수업 자료(공고 분석, docs/job-post.html)로 가는 단추
+    if mode == "open":
+        bar.append("<a class='btnlink' href='%s'>📝 1~2차시 · 공고에서 요구 역량 찾기</a>" % (SITE_URL + "job-post.html"))
     bar.append("</div>")
     parts.append("".join(bar))
 

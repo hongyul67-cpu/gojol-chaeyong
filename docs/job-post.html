@@ -1,0 +1,95 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>채용 공고에서 요구 역량 찾기 · 취업·NCS</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model caption{text-align:left;font-weight:700;padding:.2rem 0}.model svg{display:block;margin:auto;width:100%;max-width:640px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.handout{margin:.6rem 0;padding:.6rem .8rem;background:var(--pale);border-left:4px solid var(--blue)}.handout p{margin:.2rem 0 .5rem}@media screen{.drawing{overflow-x:auto}.drawing svg{min-width:560px}}@media screen and (min-width:640px){.model p.screen{display:none}}.post{border:1px solid #a7b4b8;padding:.5rem .8rem;background:#fff}.post p{margin:.25rem 0}.day[aria-pressed=true]{background:var(--blue);color:white}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.6pt;line-height:1.25;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:150mm}.model svg.tool{width:132mm}.model table{font-size:8.3pt}.model td,.model th{padding:.3mm 1.2mm}.tables{grid-template-columns:1fr 1fr;gap:2.5mm}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.write{height:9mm}.task-row{margin:.5mm 0;line-height:1.25}.model{font-size:8.6pt}.model table{font-size:8.5pt}.model p{margin:.7mm 0}.task-row b,.task-row p{display:inline}.task-row p:before{content:"　"}.post{padding:1.5mm 2.5mm}}</style></head>
+<body><main><header><a href="index.html">고졸채용 공고 보기</a><p>취업·NCS · 집중 수업 1~2차시 · 학기 편성 1~5주</p><h1>채용 공고에서 요구 역량 찾기</h1><p>가상 제조 회사의 공고 세 건을 읽고 날짜, 하는 일, 자격을 나누어 표시합니다. 공고에 적힌 문구와 내 수업 경험을 연결하고, 적혀 있지 않은 것은 물어볼 질문으로 만드세요.</p><p class="screen">회사와 공고는 수업용 가상 자료입니다. 실제 공고는 공고 보기 화면에서 열고, 지원하기 전에 반드시 원문과 선생님께 확인하세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#dates">접수일 판단</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>날짜가 세 개면 뜻도 세 개</h3><p><b>게시일</b>은 공고를 올린 날, <b>접수 기간</b>은 서류를 받는 때, <b>마감</b>은 받기를 끝내는 시각입니다. <b>지원 자격</b>은 없으면 지원할 수 없는 조건이고 <b>우대</b>는 없어도 지원할 수 있는 조건입니다.</p><p>시범: 공고 「자격: 고졸 / 우대: 용접기능사」를 보고 자격은 빨강, 우대는 파랑으로 칠했습니다. 용접 자격이 없어도 지원할 수 있습니다.</p><p><b>「마감일 도착분까지」라고 적혀 있으면 우편은 언제 보내야 할까요?</b></p></article>
+<article class="slide" hidden><small>2주 · 1차시</small><h3>하는 일을 동사로 찾는다</h3><p>직무 이름만 보지 말고 <b>무엇을 한다</b>고 적힌 문장을 찾습니다. 각 일에 <b>비슷하게 해 본 수업 경험</b>을 붙입니다. 경험은 내가 한 행동과 결과로 쓰고, 하지 않은 일은 쓰지 않습니다.</p><p>시범: 하는 일 「공구를 빌려주고 기록」 ↔ 경험 「실습실 공구 24개의 대여표를 쓰고 끝날 때 개수를 맞춤」</p><p><b>딱 맞는 경험이 없으면 어떻게 할까요?</b></p></article>
+<article class="slide" hidden><small>3주 · 1차시</small><h3>같은 낱말도 쓰이는 자리가 다르다</h3><p>여러 공고에 나오는 「의사소통 능력」은 <b>누구에게, 무엇을, 왜 전하는지</b>가 다릅니다. 하는 일의 문장에서 그 상황을 찾아야 내 경험을 알맞게 고를 수 있습니다.</p><p>시범: 물류의 「정확성」은 주소와 수량을 맞추는 일, 조리의 「정확성」은 재료의 무게와 시간을 맞추는 일입니다.</p><p><b>「책임감」은 어떤 행동으로 보여 줄 수 있을까요?</b></p></article>
+<article class="slide" hidden><small>4주 · 1차시</small><h3>적힌 사실과 물어볼 것을 나눈다</h3><p>공고에 <b>적혀 있는 것</b>은 문구와 함께 옮기고, <b>적혀 있지 않은 것</b>은 짐작하지 않고 질문으로 남깁니다. 질문은 상대가 답할 수 있게 한 가지씩 묻습니다. 학교장 추천이 필요한지도 선생님과 확인합니다.</p><p>시범: 「기숙사 있음」은 사실, 「비용」은 없는 정보 → 「기숙사 비용은 한 달에 얼마인가요?」</p><p><b>「보수: 내규에 따름」을 어떻게 질문으로 바꿀까요?</b></p></article>
+<article class="slide" hidden><small>5주 · 1차시</small><h3>요약에는 근거 문구를 붙인다</h3><p>날짜 → 하는 일 → 자격 순서로 줄이고 <b>공고의 문구</b>를 옆에 적습니다. 짝은 요약의 문장마다 근거가 있는지 찾습니다. 근거를 찾지 못한 문장은 지우거나 질문으로 바꿉니다.</p><p>시범: 요약 「주말 근무 없음」의 근거를 찾지 못해 지우고 「주말 근무가 있나요?」로 바꾸었습니다.</p><p><b>우대 조건을 자격처럼 쓰면 읽는 사람은 어떻게 오해할까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="dates"><h2>접수할 수 있는 날인지 보기</h2><p>가상 공고: 게시 5월 3일, 접수 5월 10일 09:00 ~ 5월 21일 18:00. 지금이 언제인지 골라 보세요.</p><div class="controls"><button type="button" class="day" data-m="아직 접수 전입니다. 게시일이 지났어도 접수 시작일까지 기다리며 서류를 준비합니다." aria-pressed="false">5월 6일</button><button type="button" class="day" data-m="접수할 수 있습니다. 30분 남았으므로 올린 뒤 접수 완료 화면까지 확인합니다." aria-pressed="false">5월 21일 17:30</button><button type="button" class="day" data-m="마감되었습니다. 날짜가 같아도 시각이 지나면 접수할 수 없습니다." aria-pressed="false">5월 21일 18:10</button></div><p id="daynote" role="status">날짜와 시각을 고르세요.</p></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 예로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="우대는 있으면 유리한 조건입니다. 반드시 갖출 조건은 지원 자격에 적혀 있습니다."><small>1주 · 조건</small><p><b>「우대: 전기기능사」라고 적힌 공고에 자격증 없이 지원할 수 있을까?</b></p><button type="button">지원할 수 없다</button><button type="button">다른 자격을 갖추면 지원할 수 있다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="한 행동과 수량이 드러나 확인할 수 있습니다."><small>2주 · 경험</small><p><b>경험으로 쓰기에 알맞은 문장은?</b></p><button type="button">저는 성실합니다</button><button type="button">선반 실습에서 축 5개의 지름을 재어 기록했습니다</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="누구에게 무엇을 전하는지가 드러납니다."><small>3주 · 상황</small><p><b>안내 데스크의 「의사소통」에 가장 가까운 일은?</b></p><button type="button">방문객의 용건을 듣고 담당자에게 연결한다</button><button type="button">도면의 치수를 읽는다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="짐작을 사실처럼 쓰면 잘못된 결정을 할 수 있습니다."><small>4주 · 사실</small><p><b>공고에 없는 정보를 보았을 때 할 일은?</b></p><button type="button">비슷한 회사를 보고 짐작해 적는다</button><button type="button">물어볼 질문으로 적는다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="요약에는 공고에 있는 사실만 남깁니다."><small>5주 · 근거</small><p><b>요약한 문장의 근거 문구를 공고에서 찾지 못했다. 알맞은 행동은?</b></p><button type="button">그대로 둔다</button><button type="button">지우거나 질문으로 바꾼다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>가상 채용 공고 분석 학습지</h2><p class="paper">취업·NCS 1~2차시 · 1~5주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="tables"><div class="post"><b>㉮ 가상정밀(주) 자재관리 · 고졸 신입 2명</b><p>게시일 2027-09-06 · 접수 2027-09-13 09:00 ~ 09-24 18:00 · 면접 10-06</p><p><b>하는 일</b> 입고 부품의 품명과 수량을 전표와 대조 / 재고 수량을 전산에 입력 / 요청서에 맞춰 부품을 준비해 조립 라인에 인계</p><p><b>지원 자격</b> 고등학교 졸업(2028년 2월 졸업 예정 포함), 교대근무가 가능한 사람</p><p><b>우대</b> 지게차운전기능사, 컴퓨터활용능력 2급 이상</p><p><b>제출</b> 지원서, 성적증명서 · <b>보수</b> 회사 내규에 따름</p></div>
+<div class="post"><b>㉯ 가상테크(주) 품질검사 · 1명</b><p><b>하는 일</b> 부품 치수를 재어 기록 / 부적합품을 나누고 생산 담당에게 사진과 측정값으로 알림</p><p><b>필요 역량</b> 의사소통 능력, 꼼꼼함</p><b>㉰ 가상기어(주) 생산 · 3명</b><p>게시일 2027-10-04 · 접수 10-11 ~ 10-22 17:00(도착한 것까지) · 필기 10-30</p><p><b>하는 일</b> 작업지시서에 따라 기어를 가공 / 생산일보 기록 / 다음 교대에 남은 수량과 설비 상태를 인계</p><p><b>지원 자격</b> 고졸 이상(졸업 예정 포함) · <b>우대</b> 컴퓨터응용가공 관련 자격</p><p><b>필요 역량</b> 의사소통 능력, 책임감</p></div></div></div>
+<div class="task-row"><b>1주 · 공고 조건 표시</b><p>㉮의 게시일, 접수 시작, 마감 시각을 쓰고 필수 자격과 우대 사항을 나누세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2주 · 업무와 경험 대응표</b><p>㉮에서 하는 일 세 가지를 찾고, 일마다 자신의 수업 경험을 한 줄씩 연결하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3주 · 두 직무 역량 비교</b><p>㉯와 ㉰에 함께 나오는 역량을 찾고, 각각 누구에게 무엇을 전하는 상황인지 비교하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4주 · 공고 확인 질문</b><p>㉮에 지원할지 정할 때 부족한 정보를 세 가지 찾아 질문으로 쓰고, 적혀 있는 사실과 나누세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5주 · 근거가 있는 공고 분석표</b><p>㉰를 날짜·하는 일·자격 순으로 요약하고 항목마다 공고의 문구를 붙이세요. 짝이 찾은 잘못도 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 공고 분석표</h2><a href="#worksheet">학습지의 자료 다시 보기</a><form id="answer" data-tool="jobpost" data-task="취업·NCS 1~2차시 · 채용 공고에서 요구 역량 찾기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>1주 · 공고 조건 표시<textarea name="part1" placeholder="세 날짜, 필수 자격, 우대 사항을 쓰세요." maxlength="500" required></textarea></label>
+<label>2주 · 업무와 경험 대응표<textarea name="part2" placeholder="하는 일 → 경험을 세 쌍으로 쓰세요." maxlength="700" required></textarea></label>
+<label>3주 · 두 직무 역량 비교<textarea name="part3" placeholder="같은 역량, 품질의 상황, 생산의 상황을 근거 문구와 쓰세요." maxlength="600" required></textarea></label>
+<label>4주 · 공고 확인 질문<textarea name="part4" placeholder="적힌 사실 두 가지와 질문 세 개를 쓰세요." maxlength="600" required></textarea></label>
+<label>5주 · 근거가 있는 공고 분석표<textarea name="part5" placeholder="날짜, 하는 일, 자격의 요약과 근거 문구, 고친 곳을 쓰세요." maxlength="900" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 고졸채용 공고 보기</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.day').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.day').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  document.querySelector('#daynote').textContent = button.dataset.m;
+}));
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
