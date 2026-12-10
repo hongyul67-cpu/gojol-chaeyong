@@ -1036,6 +1036,10 @@ function copyTsv(){
                      "다음 주에 다시 시도합니다. 급하면 직접 열어 보세요 — %s</div>"
                      % (len(failed), links))
 
+    # 학생용 화면에는 과목 홈 「17주 수업」 상자(links/lesson-nav.js — 수업 목록은 공용 파일이 가짐)
+    if mode == "open":
+        parts.append('<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>')
+
     save_text(path, "\n".join(parts))
 
 
