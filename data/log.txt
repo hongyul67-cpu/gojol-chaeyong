@@ -2721,3 +2721,19 @@
 [2027-01-01 13:04:46] 오늘 리포트: docs/2027-01-01.html
 [2027-01-01 13:04:46] 첫 화면: 모집중 2건 / 최근 마감 2건 (docs/index.html)
 [2027-01-01 13:04:46] 완료 — 누적 245건 기억
+[2027-01-02 12:43:38] ============================================================
+[2027-01-02 12:43:38] 수집 시작
+[2027-01-02 12:43:59]   오픈API 호출 실패(/list): URLError
+[2027-01-02 12:44:19]   오픈API 호출 실패(/list): URLError
+[2027-01-02 12:44:19] 오픈API를 쓰지 못했습니다 — 스크래핑으로 되돌립니다
+[2027-01-02 12:45:12]   내려받기 실패(2회 시도) https://job.alio.go.kr/recruit.do?pageNo=1&pageSet=50&education=R7030&eduType=single&career=R2010 :: URLError: <urlopen error timed out>
+[2027-01-02 12:46:05]   내려받기 실패(2회 시도) https://job.alio.go.kr/recruit.do?pageNo=1&pageSet=50&education=R7030&eduType=single&career=R2030 :: URLError: <urlopen error timed out>
+[2027-01-02 12:46:58]   내려받기 실패(2회 시도) https://job.alio.go.kr/recruit.do?pageNo=1&pageSet=50&education=R7030&eduType=multi&career=R2010 :: URLError: <urlopen error timed out>
+[2027-01-02 12:47:51]   내려받기 실패(2회 시도) https://job.alio.go.kr/recruit.do?pageNo=1&pageSet=50&education=R7030&eduType=multi&career=R2030 :: URLError: <urlopen error timed out>
+[2027-01-02 12:47:51] 목록 0건 확인, 기존 245건
+[2027-01-02 12:47:51] 새 공고 0건
+[2027-01-02 12:47:51] 핵심계열 0건 / 사무 0건 / 제외 0건
+[2027-01-02 12:47:51] 누적 이력: 0건 추가 / 전체 49건
+[2027-01-02 12:47:51] 새 공고가 없어 날짜 리포트는 만들지 않습니다 (첫 화면만 갱신)
+[2027-01-02 12:47:51] 첫 화면: 모집중 2건 / 최근 마감 2건 (docs/index.html)
+[2027-01-02 12:47:51] 완료 — 누적 245건 기억
